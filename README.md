@@ -38,6 +38,8 @@ pnpm dev
 2. On vercel.com, choose **Add New → Project**, import the repo, and keep the defaults (framework: Next.js).
 3. Optional: set `NEXT_PUBLIC_SITE_URL` to the live URL so social previews use absolute links.
 
+Live at https://ogechukwu-mordi-portfolio.vercel.app (Vercel redeploys on every push to `main`).
+
 ## Updating the CV
 
 The CV files in `public/` are generated in `../cloud-support` (`./render.sh`). Copy the new PDF and DOCX here after changes.

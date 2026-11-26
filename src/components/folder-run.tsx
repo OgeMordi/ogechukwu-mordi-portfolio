@@ -51,7 +51,7 @@ export default function FolderRun({
           io.disconnect();
         }
       },
-      { threshold: 0.25 },
+      { threshold: 0, rootMargin: "0px 0px -12% 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -82,7 +82,7 @@ export default function FolderRun({
       {/* run header: loader while streaming, then a collapsible summary */}
       <div className="flex h-8 items-center">
         {!done ? (
-          <LoadingState label={`Opening ${folder.name}`} color={folder.color.ink} />
+          started && <LoadingState label={`Opening ${folder.name}`} color={folder.color.ink} />
         ) : (
           <button
             type="button"

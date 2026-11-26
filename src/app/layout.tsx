@@ -24,7 +24,12 @@ const description =
   "Ogechukwu Mordi, cloud support engineer: Microsoft Azure, Windows Server and Microsoft 365. Certified AZ-305, AZ-104 and AZ-900.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ??
+      (process.env.VERCEL_PROJECT_PRODUCTION_URL
+        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+        : "https://ogechukwu-mordi-portfolio.vercel.app"),
+  ),
   title: "Ogechukwu Mordi · Cloud Support Engineer",
   description,
   authors: [{ name: "Ogechukwu Mordi" }],
