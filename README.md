@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ogechukwu Mordi · Portfolio
 
-## Getting Started
+One-page portfolio for Ogechukwu (Oge) Mordi, Cloud Support Engineer: Microsoft Azure, Windows Server and Microsoft 365.
 
-First, run the development server:
+Built with Next.js, Tailwind CSS, [shadcn/ui](https://github.com/shadcn-ui/ui) and [Magic UI](https://github.com/magicuidesign/magicui), following the [Impeccable](https://github.com/pbakaus/impeccable) design rules.
+
+## What's on the page
+
+- **Hero** with portrait, certifications (AZ-305, AZ-104, AZ-900) and CV downloads (PDF and Word).
+- **Three 3D folders** (Azure, Windows, Microsoft 365). Opening one streams its contents in as rows, using the pixel-grid loader and the tool-chip rows.
+- **How I troubleshoot** and **Education**.
+- **Contact**: email and LinkedIn.
+
+## Where things live
+
+| Path | What |
+| --- | --- |
+| `src/lib/folders.ts` | Folder contents: certifications, skill rows, tags |
+| `src/components/folder-3d.tsx` | The CSS 3D folder |
+| `src/components/folder-run.tsx` | Folder contents as streaming rows (adapted ToolChips) |
+| `src/components/loading-state.tsx` | Pixel-grid loader with timer (adapted LoadingState) |
+| `src/components/flowers.tsx` | SVG blossoms and sprigs |
+| `src/components/ui/` | shadcn (button, badge) and Magic UI (blur-fade, border-beam, shimmer-button/link) |
+| `public/` | Portrait, OG image, CV files |
+
+Magic UI's BlurFade and BorderBeam are ported to CSS animations with the same props, so the page ships no animation library.
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Push this repo to GitHub.
+2. On vercel.com, choose **Add New → Project**, import the repo, and keep the defaults (framework: Next.js).
+3. Optional: set `NEXT_PUBLIC_SITE_URL` to the live URL so social previews use absolute links.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Updating the CV
+
+The CV files in `public/` are generated in `../cloud-support` (`./render.sh`). Copy the new PDF and DOCX here after changes.
